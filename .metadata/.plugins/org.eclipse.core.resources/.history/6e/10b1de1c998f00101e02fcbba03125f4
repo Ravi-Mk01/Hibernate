@@ -1,0 +1,35 @@
+package com.Association_Demo;
+
+import java.util.Scanner;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.boot.MetadataSources;
+import org.hibernate.boot.registry.StandardServiceRegistry;
+import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
+
+public class App {
+	public static void main(String[] args) {
+		System.out.println("Hello World!");
+
+		Scanner sc = new Scanner(System.in);
+		StandardServiceRegistry registry = new StandardServiceRegistryBuilder().configure("hibernate.cfg.xml").build();
+		SessionFactory sessionfactory = new MetadataSources(registry).buildMetadata().buildSessionFactory();
+
+		Session session = sessionfactory.openSession();
+		Transaction tx = session.beginTransaction();
+
+		Laptop laptop = new Laptop(111,"lenovo");
+		
+		Student s1 = new Student();
+		s1.setRollno(101);
+		s1.setName("Deepika");
+		s1.setMarks(88);
+		s1.setLaptop(laptop);
+		
+		session.persist(s1);
+		tx.commit();
+		session.close();
+	}
+}

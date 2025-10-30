@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="MavenProjectWizardLocationPage">
+		<list key="location">
+			<item value="C:\Users\ash\Desktop\Java\Projects\Layered_projects\Hibernate\Association\University_Students"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="MavenProjectWizardArchetypePage">
+		<item key="catalog" value="internal"/>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="Maven2ProjectWizardArchifactPage">
+		<list key="package">
+			<item value="com"/>
+			<item value="com.University_Students"/>
+			<item value="com.Library_Books"/>
+			<item value="DE"/>
+			<item value="com.Many_Many"/>
+			<item value="CP"/>
+			<item value="EAMS.Employee_Address_Mangmant_System"/>
+			<item value="EAPS.Employee_and_Parking_Spot"/>
+			<item value="Author_and_Biography_Management_System.ABMS"/>
+			<item value="AuthorandBiographyManagementSystem"/>
+		</list>
+		<list key="groupId">
+			<item value="com"/>
+			<item value="CP"/>
+			<item value="EAMS"/>
+			<item value="EAPS"/>
+			<item value="Author_and_Biography_Management_System&#x0A;"/>
+			<item value="Author and Biography Management System&#x0A;"/>
+		</list>
+		<list key="artifactId">
+			<item value="Students_Courses"/>
+			<item value="University_Students"/>
+			<item value="Library_Books"/>
+			<item value="Department_Employees"/>
+			<item value="Many_Many"/>
+			<item value="Citizen_Passport"/>
+			<item value="Employee_Address_Mangmant_System"/>
+			<item value="Employee_and_Parking_Spot"/>
+			<item value="ABMS"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+		<list key="version">
+			<item value="0.0.1-SNAPSHOT"/>
+		</list>
+	</section>
+	<section name="MavenProjectWizardArtifactPage">
+		<list key="groupId">
+		</list>
+		<list key="name">
+		</list>
+		<list key="artifactId">
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+		<list key="version">
+			<item value="0.0.1-SNAPSHOT"/>
+		</list>
+	</section>
+	<section name="org.eclipse.m2e.core.pom.overview">
+	</section>
+	<section name="org.eclipse.m2e.core.pom.dependencies">
+	</section>
+	<section name="MavenProjectImportWizardPage">
+		<list key="rootDirectory">
+			<item value="C:\Users\ash\Desktop\Java\Projects\Layered_projects\Hibernate\Association\Association_Demo"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+</section>

@@ -1,0 +1,19 @@
+package com.Library_Books;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+
+@Entity
+public class Book {
+
+	@Id
+	private int book_id;
+	private String title;
+	private String author;
+	private double price;
+	
+	@ManyToOne(cascade = CascadeType.PERSIST)
+	private Library library;
+}

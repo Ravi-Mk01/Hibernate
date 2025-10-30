@@ -1,0 +1,19 @@
+package DE;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+
+@Entity
+public class Employee {
+
+	 @Id
+	 private int empId;
+	 private String name;
+	 private String designation ;
+	 private double salary;
+	 
+	 @ManyToOne()
+	 private Department depa;
+}
+

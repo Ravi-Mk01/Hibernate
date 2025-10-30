@@ -1,0 +1,21 @@
+package DE;
+
+import java.util.List;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
+
+@Entity
+public class Department {
+
+	 @Id
+	 private int deptId;
+	 private String deptName;
+	 private String location;
+	 
+	 @OneToMany(cascade = CascadeType.ALL)
+	 private List<Employee> empl;
+}

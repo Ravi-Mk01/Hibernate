@@ -1,0 +1,125 @@
+package com.Library_Books;
+
+/**
+ Library ↔ Books (One-to-Many Bidirectional Association)
+Scenario
+
+A Library can have many Books.
+Each Book belongs to exactly one Library.
+
+You need to implement CRUD operations and HQL queries using Hibernate.
+
+🔹 Assignment Questions
+CRUD Operations
+
+Add Library with Books
+
+Create a library (e.g., "City Library") and add multiple books under it.
+
+Saving the library should also save the books (cascade).
+
+Add Book to an Existing Library
+
+Add a new book and assign it to an existing library by library ID.
+
+View All Libraries with Books
+Example output:
+
+Library: City Library | Location: Delhi
+   -> Book: "Java Basics" | Author: Ramesh | Price: 450
+   -> Book: "Hibernate in Action" | Author: Sita | Price: 600
+
+
+Update Book Price by Book ID
+
+Modify the price of a book.
+
+Update Library Name by Library ID
+
+Change the name of a library.
+
+Delete Book by ID
+
+Remove one book without affecting the library.
+
+Delete Library by ID
+
+Deleting a library should also delete all its books (cascade).
+
+HQL Query Requirements
+
+Find All Books by Library Name
+
+Input: Library name → Output: list of books in that library.
+
+Find Library of a Book by Book Title
+
+Input: Book title → Output: library details.
+
+List Books with Price Greater than X
+
+Display books across all libraries with price > given amount.
+
+List Libraries Having More than N Books
+
+Use HQL to count books in each library and show only those with more than N.
+
+🔹 Entities
+
+Library (One)
+
+libraryId (Primary Key, Integer)
+
+libraryName (String)
+
+location (String)
+
+books (List of Book objects – One-to-Many mapping)
+
+Book (Many)
+
+bookId (Primary Key, Integer)
+
+title (String)
+
+author (String)
+
+price (Double)
+
+library (Reference to Library – Many-to-One mapping)
+
+🔹 Suggested Menu Options
+
+Add Library with Books
+
+Add Book to Library
+
+View All Libraries and Books
+
+Update Book Price
+
+Update Library Name
+
+Delete Book
+
+Delete Library
+
+Find Books by Library (HQL)
+
+Find Library by Book Title (HQL)
+
+List Books with Price > given amount (HQL)
+
+List Libraries with more than N books (HQL)
+
+Exit
+
+
+ */
+public class App 
+{
+    public static void main( String[] args )
+    {
+        System.out.println( "Hello World!" );
+    }
+}

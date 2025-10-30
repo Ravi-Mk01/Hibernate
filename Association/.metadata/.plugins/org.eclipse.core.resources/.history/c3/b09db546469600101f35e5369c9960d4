@@ -1,0 +1,164 @@
+package com.Students_Course;
+
+import java.util.ArrayList;
+
+import java.util.List;
+import java.util.Scanner;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.boot.MetadataSources;
+import org.hibernate.boot.registry.StandardServiceRegistry;
+import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
+import org.hibernate.internal.build.AllowSysOut;
+import org.hibernate.query.Query;
+
+/**
+ * 1.
+ * 
+ * Students ↔ Courses (Many-to-Many Association) Scenario
+ * 
+ * A Student can enroll in multiple Courses.
+ * 
+ * A Course can have multiple Students.
+ * 
+ * Relationship is Many-to-Many (Bidirectional).
+ * 
+ * You need to implement full CRUD operations and HQL queries.
+ * 
+ * 🔹 Assignment Questions CRUD Operations
+ * 
+ * Add Student with Courses
+ * 
+ * Create a new student and assign them to multiple courses.
+ * 
+ * Saving the student should also save course mappings.
+ * 
+ * Add Course with Students
+ * 
+ * Create a new course and enroll multiple students into it.
+ * 
+ * Enroll an Existing Student into a Course
+ * 
+ * Given student ID & course ID → link them (update association).
+ * 
+ * View All Students with Their Courses
+ * 
+ * 
+ * View All Courses with Their Students
+ * 
+ * 
+ * Update Course Name by Course ID
+ * 
+ * Change the name of a course.
+ * 
+ * Update Student Details by Student ID
+ * 
+ * Modify student name/age.
+ * 
+ */
+public class App {
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		StandardServiceRegistry registry = new StandardServiceRegistryBuilder().configure("hibernate.cfg.xml").build();
+		SessionFactory sessionfactory = new MetadataSources(registry).buildMetadata().buildSessionFactory();
+
+		System.out.println();
+		while (true) {
+			System.out.println();
+			System.out.println("Students ↔ Courses");
+			System.out.println();
+			System.out.println("===== Suggested Menu Options =====");
+			System.out.println();
+			System.out.println("1. Add Student with Courses");
+			System.out.println("2. Add Course with Students");
+			System.out.println("3. Enroll an Existing Student into a Course");
+			System.out.println("4. View All Students with Their Courses");
+			System.out.println("5. View All Courses with Their Students");
+			System.out.println("6. Update Course Name by Course ID");
+			System.out.println("7. Change the name of a course");
+			System.out.println("8. Update Student Details by Student ID");
+			System.out.println("0. Exit");
+			System.out.println();
+			System.out.print("Enter choice: ");
+			int choice = Integer.parseInt(sc.nextLine());
+
+			int x = 0;
+
+			switch (choice) {
+			case 1: {
+			    System.out.println("\n_____Fill the Students - Courses Details_____\n");
+			    Session session = sessionfactory.openSession();
+			    Transaction tx = session.beginTransaction();
+
+			    System.out.print("Enter the Number of Students: ");
+			    int num = Integer.parseInt(sc.nextLine());
+
+			    for (int i = 0; i < num; i++) {
+			        System.out.print("Student ID   : ");
+			        int id = Integer.parseInt(sc.nextLine());
+
+			        System.out.print("Student Name : ");
+			        String name = sc.nextLine();
+
+			        System.out.print("Student Age  : ");
+			        int age = Integer.parseInt(sc.nextLine());
+
+			        Student s = new Student();
+			        s.setStudent_id(id);
+			        s.setName(name);
+			        s.setAge(age);
+
+			        System.out.println("------Fill the Course Details ----");
+			        System.out.print("Enter the Number of Courses : ");
+			        int n = Integer.parseInt(sc.nextLine());
+
+			        List<Course> coursesList = new ArrayList<>();
+
+			        for (int j = 0; j < n; j++) {
+			            System.out.print("Course Id   : ");
+			            int cid = Integer.parseInt(sc.nextLine());
+
+			            System.out.print("Course Name : ");
+			            String cname = sc.nextLine();
+
+			            System.out.print("Course Duration : ");
+			            String duration = sc.nextLine();
+
+			            courses c = new courses();
+			            c.setCourse_id(cid);
+			            c.setName(cname);
+			            c.setDuration(duration);
+
+			            // bidirectional linking
+			            c.getStudent().add(s);
+			            coursesList.add(c);
+			        }
+
+			        s.setCourses(coursesList);
+
+			        session.persist(s);
+			    }
+
+			    tx.commit();
+			    session.close();
+			    break;
+			}
+
+
+			case 0: {
+				System.out.println("Exit....");
+				x = 1;
+				break;
+			}
+
+			}
+
+			if (x == 1) {
+				break;
+			}
+		}
+
+	}
+}

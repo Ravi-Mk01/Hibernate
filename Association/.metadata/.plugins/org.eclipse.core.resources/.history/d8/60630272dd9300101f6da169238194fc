@@ -1,0 +1,12 @@
+package com.Library_Books;
+
+public class Book {
+
+	
+	private int book_id;
+	private String title;
+	private String author;
+	private double price;
+	
+	private Library lib;
+}

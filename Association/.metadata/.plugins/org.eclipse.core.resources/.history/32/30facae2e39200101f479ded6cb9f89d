@@ -1,0 +1,134 @@
+package CP;
+
+import java.util.Scanner;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.boot.MetadataSources;
+import org.hibernate.boot.registry.StandardServiceRegistry;
+import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
+
+/*
+ * Scenario: Citizen ↔ Passport (One-to-One Bidirectional Association)
+
+One Citizen has exactly one Passport.
+
+One Passport is issued to exactly one Citizen.
+
+You need to build a menu-driven Hibernate program covering CRUD + extra operations + HQL queries.
+
+🔹 Assignment Questions
+
+Add Citizen with Passport
+
+Create a new citizen with name, age, and assign a passport with number and issue date.
+
+Saving the citizen should also save the passport (bidirectional link).
+
+View All Citizens with Passport Details
+
+Display all citizens with their passport number and issue date.
+
+Format:
+
+Citizen: Ramesh | Age: 30 | Passport: P12345 | IssueDate: 2021-10-10
+
+
+Update Citizen Age by Citizen ID
+
+Update the age of a citizen by entering their ID.
+
+Update Passport Issue Date by Passport Number
+
+Update the issue date of a passport by entering its number.
+
+Delete Citizen by ID (Cascade Delete Passport)
+
+Deleting a citizen should also delete the linked passport.
+
+Delete Passport by Passport Number
+
+If you delete a passport, the linked citizen should not be deleted (remove association carefully).
+
+HQL Query – Find Citizen by Passport Number
+
+Using HQL, fetch the citizen who owns a given passport number.
+
+HQL Query – Find Passport by Citizen Name
+
+Using HQL, fetch passport details by citizen name.
+
+HQL Query – List All Citizens Older than 25
+
+Display names of citizens whose age > 25.
+
+HQL Query – List All Passports Issued After 2020
+
+Display passport numbers issued after the year 2020.
+ */
+public class App 
+{
+    public static void main( String[] args )
+    {
+       Scanner sc = new Scanner(System.in);
+		StandardServiceRegistry registry = new StandardServiceRegistryBuilder().configure("hibernate.cfg.xml").build();
+		SessionFactory sessionfactory = new MetadataSources(registry).buildMetadata().buildSessionFactory();
+
+		Session session = sessionfactory.openSession();
+		Transaction tx = session.beginTransaction();
+		
+		while(true) {
+			    System.out.println("===== Citizen - Passport Menu =====");
+			    System.out.println();
+	            System.out.println("1. Add Citizen with Passport");
+	            System.out.println("2. View All Citizens with Passport Details");
+	            System.out.println("3. Update Citizen Age by ID");
+	            System.out.println("4. Update Passport Issue Date by Number");
+	            System.out.println("5. Delete Citizen by ID (Cascade Delete Passport)");
+	            System.out.println("6. Delete Passport by Passport Number");
+	            System.out.println("7. Find Citizen by Passport Number");
+	            System.out.println("8. Find Passport by Citizen Name");
+	            System.out.println("9. List All Citizens Older than 25");
+	            System.out.println("10 List All Passports Issued After 2020");
+	            System.out.println("0. Exit");
+	            System.out.println();
+	            System.out.print("Enter choice: ");
+	            int choice = Integer.parseInt(sc.nextLine());
+	            
+	            int x = 0;
+	            
+	            switch(choice) {
+	            case 1:{break;}
+	            
+	            case 2:{break;}
+
+	            case 3:{break;}
+
+	            case 4:{break;}
+
+	            case 5:{break;}
+	            
+	            case 6:{break;}
+
+	            case 7:{break;}
+
+	            case 8:{break;}
+
+	            case 9:{break;}
+
+	            case 10:{break;}
+
+	            case 11:{break;}
+
+	            }
+	            
+	            if(x==1) {
+	            	break;
+	            }
+		}
+		
+		
+		
+    }
+}

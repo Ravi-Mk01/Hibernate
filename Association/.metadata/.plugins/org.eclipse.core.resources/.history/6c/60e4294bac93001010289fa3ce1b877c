@@ -1,0 +1,14 @@
+package DE;
+
+import jakarta.persistence.Entity;
+
+@Entity
+public class Employee {
+
+	 private int empId;
+	 private String name;
+	 private String designation ;
+	 private double salary;
+	 
+	 private Department 
+}
